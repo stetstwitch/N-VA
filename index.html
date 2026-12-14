@@ -1,0 +1,74 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NØVA | Streetwear</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px}
+header a{color:white;text-decoration:none}
+.hero{padding:100px 7%;min-height:440px;background:linear-gradient(90deg,#111,#292929)}
+.hero h1{font-size:clamp(55px,12vw,110px);line-height:.9;margin:0;font-weight:900}
+.hero p{color:#aaa;letter-spacing:3px}
+.shop{padding:55px 7%}
+.shop h2{font-size:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.product{background:#1b1b1b;padding:12px}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#292929}
+.product h3{margin-bottom:5px}
+.price{color:#aaa}
+button{background:white;color:black;border:0;padding:13px 18px;font-weight:bold;cursor:pointer}
+button:hover{background:#bbb}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #292929}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NØVA</div>
+<a href="#shop">SHOP</a>
+</header>
+
+<section class="hero">
+<p>NEW STREETWEAR COLLECTION</p>
+<h1>BUILT<br>DIFFERENT.</h1>
+<p>OVERSIZED FITS. EVERYDAY STYLE.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW</button>
+</section>
+
+<section class="shop" id="shop">
+<h2>THE COLLECTION</h2>
+<div class="products">
+<div class="product">
+<img src="https://placehold.co/600x750/222222/ffffff?text=NOVA+HOODIE" alt="NOVA hoodie">
+<h3>NØVA Oversized Hoodie</h3>
+<p class="price">$55.00</p>
+<button onclick="addToBag()">ADD TO BAG</button>
+</div>
+<div class="product">
+<img src="https://placehold.co/600x750/222222/ffffff?text=NOVA+TEE" alt="NOVA shirt">
+<h3>NØVA Graphic Tee</h3>
+<p class="price">$30.00</p>
+<button onclick="addToBag()">ADD TO BAG</button>
+</div>
+</div>
+<p id="bag">Bag: 0 items</p>
+</section>
+
+<footer>
+NØVA © 2026 · MADE TO STAND OUT
+</footer>
+
+<script>
+let count=0;
+function addToBag(){
+count++;
+document.getElementById("bag").textContent="Bag: "+count+" items";
+}
+</script>
+</body>
+</html>
